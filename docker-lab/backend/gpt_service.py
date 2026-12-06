@@ -1,7 +1,6 @@
 import json
 from typing import List, Dict
 from openai import OpenAI, AsyncOpenAI
-from openai.types.chat.completion_create_params import ResponseFormat
 
 
 class GPTService:
@@ -32,8 +31,8 @@ class GPTService:
 
     def contains_profanity(self, user_input: str) -> bool:
         response = self.client.chat.completions.create(
-            model="gpt-4-1106-preview",
-            response_format=ResponseFormat(type="json_object"),
+            model="gpt-4o-mini",
+            response_format={"type": "json_object"},
             messages=[
                 {
                     "role": "system",
